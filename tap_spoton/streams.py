@@ -138,6 +138,7 @@ class OrdersStream(SpotOnStream):
                     th.Property("order_payment_id", th.StringType),
                     th.Property("ledger_id", th.StringType),
                     th.Property("card_type", th.StringType),
+                    th.Property("last_4_digits", th.StringType),
                     th.Property("tips_amount", th.NumberType),
                     th.Property("tip_deduction_amount", th.NumberType),
                     th.Property("fees_amount", th.NumberType),
