@@ -51,9 +51,9 @@ class TapSpotOn(Tap):
         ),
         th.Property(
             "locations",
-            th.ArrayType(th.StringType),
+            th.CustomType({"type": ["string", "array"], "items": {"type": "string"}}),
             required=True,
-            description="The locations to sync",
+            description="Location IDs to sync, as a comma-delimited string or an array",
         ),
     ).to_dict()
 
