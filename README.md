@@ -24,7 +24,7 @@ pip install git+https://github.com/hotgluexyz/tap-spoton.git
 |-------------|----------|--------------------------------------------------|
 | `username`  | Yes      | SpotOn API username (client ID)                  |
 | `password`  | Yes      | SpotOn API password (client secret)              |
-| `locations` | Yes      | Array of location IDs to sync                    |
+| `locations` | Yes      | Comma-delimited location IDs (arrays also accepted) |
 | `start_date`| No       | The earliest record date to sync (ISO 8601 format) |
 
 Example `config.json`:
@@ -33,7 +33,7 @@ Example `config.json`:
 {
   "username": "your_client_id",
   "password": "your_client_secret",
-  "locations": ["location_id_1", "location_id_2"],
+  "locations": "location_id_1,location_id_2",
   "start_date": "2024-01-01T00:00:00Z"
 }
 ```

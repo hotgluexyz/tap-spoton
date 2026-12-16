@@ -29,9 +29,13 @@ class LocationsStream(SpotOnStream):
 
     def get_records(self, context: Optional[dict] = None) -> Iterable[dict]:
         """Get records from the API."""
-        locations = self.config.get("locations", [])
+        locations = self.config["locations"]
+        if isinstance(locations, str):
+            locations = locations.split(",")
         for location in locations:
-            yield {"id": location}
+            location = location.strip()
+            if location:
+                yield {"id": location}
 
     def get_child_context(self, record: dict, context: Optional[dict] = None) -> dict:
         """Get child context from the API."""
